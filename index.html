@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор відпустки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card p-4 mx-auto" style="max-width: 600px;">
+        <h3 class="text-center text-primary mb-3">Калькулятор відпустки</h3>
+
+        <label class="fw-bold">Що рахуємо?</label>
+        <div class="btn-group w-100 mb-3" role="group">
+            <input type="radio" class="btn-check" name="mode" id="m1" value="endDate" checked onchange="updateUI()">
+            <label class="btn btn-outline-primary" for="m1">Дату кінця</label>
+
+            <input type="radio" class="btn-check" name="mode" id="m2" value="duration" onchange="updateUI()">
+            <label class="btn btn-outline-primary" for="m2">Тривалість</label>
+
+            <input type="radio" class="btn-check" name="mode" id="m3" value="startDate" onchange="updateUI()">
+            <label class="btn btn-outline-primary" for="m3">Дату початку</label>
+        </div>
+
+        <div class="mb-2">
+            <label>Дата початку:</label>
+            <input type="date" class="form-control" id="start">
+        </div>
+        <div class="mb-2">
+            <label>Тривалість (днів):</label>
+            <input type="number" class="form-control" id="days">
+        </div>
+        <div class="mb-2">
+            <label>Дата завершення:</label>
+            <input type="date" class="form-control" id="end" disabled>
+        </div>
+
+        <div class="bg-light p-2 rounded mb-3">
+            <label>Свята (не враховуються):</label>
+            <div class="d-flex gap-2">
+                <input type="date" class="form-control" id="holidayDate">
+                <button class="btn btn-secondary" onclick="addHoliday()">+</button>
+            </div>
+            <div id="holidayList" class="mt-2 text-danger small"></div>
+        </div>
+
+        <button class="btn btn-success w-100" onclick="calc()">Розрахувати</button>
+        <button class="btn btn-outline-secondary w-100 mt-2" onclick="location.reload()">Очистити</button>
+
+        <div id="res" class="alert alert-success mt-3" style="display:none;"></div>
+        <div id="warn" class="alert alert-warning mt-2" style="display:none;"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
